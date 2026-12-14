@@ -73,7 +73,9 @@
   .stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
   .stat .k{font-size:19px;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px}
   .stat .v{font-size:36px;font-weight:700;margin-top:5px;font-variant-numeric:tabular-nums}
-  .srcNote{font-size:17px;color:var(--dim);margin-top:auto;padding-top:18px}
+  .srcNote{font-size:17px;color:var(--dim);margin-top:auto;padding-top:18px;font-weight:700;letter-spacing:.4px}
+  .srcNote.live{color:#4ADE80}
+  .srcNote.stale{color:#FBBF24}
 
   /* Brand spotlight (expanded tile) */
   .spot-body{display:flex;flex-direction:column;height:100%;min-height:0}
@@ -285,7 +287,7 @@
       </div>
     </div>
     <div class="subdots" id="subDots"></div>
-    <div class="srcNote" id="srcNote">Quotes as of Dec 14, 2026. Live refresh via Yahoo Finance.</div>
+    <div class="srcNote stale" id="srcNote">\u25CF STALE \u2014 quotes as of Dec 14, 2026. Live refresh via Yahoo Finance.</div>
   </section>
 
   
@@ -516,6 +518,14 @@ function yahooChart(ticker){
               open:opens[last],high:highs[last],low:lows[last],hist:closes};
     });
 }
+var lastLiveAt=0;
+setInterval(function(){
+  if(lastLiveAt && Date.now()-lastLiveAt>35*60*1000){
+    var sn=document.getElementById('srcNote');
+    sn.className='srcNote stale';
+    sn.textContent='\u25CF STALE \u2014 last live update '+new Date(lastLiveAt).toLocaleTimeString('en-US',{timeZone:'America/Chicago'})+' CT. Retrying every 15 min.';
+  }
+},60000);
 function loadAll(){
   PEERS.forEach(function(p){
     yahooChart(p.t).then(function(d){
@@ -530,7 +540,7 @@ function loadAll(){
         document.getElementById('sHigh').textContent=d.high.toFixed(2);
         document.getElementById('sLow').textContent=d.low.toFixed(2);
         document.getElementById('sPrev').textContent=d.prev.toFixed(2);
-        document.getElementById('srcNote').textContent='Live via Yahoo Finance, updated '+new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago'})+' CT. Refreshes every 15 min.';
+        lastLiveAt=Date.now();var sn=document.getElementById('srcNote');sn.className='srcNote live';sn.textContent='\u25CF LIVE \u2014 updated '+new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago'})+' CT \u00B7 refreshes every 15 min';
         sparkData=d.hist.slice(-30);
         animateSpark();
         drawBigChart();
