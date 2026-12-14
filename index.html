@@ -45,7 +45,7 @@
   @keyframes pulseDot{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
 
   /* Stock scene */
-  .price{font-size:172px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-1px}
+  .price{font-size:min(172px,16vw);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-1px}
   .chg{display:inline-block;font-size:36px;font-weight:700;margin-top:20px;padding:10px 22px;border-radius:12px}
   .chg.up{background:rgba(74,222,128,.14);color:var(--up)}
   .chg.down{background:rgba(248,113,113,.13);color:var(--down)}
@@ -81,7 +81,7 @@
   .spot-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
   .spot-tk{font-size:19px;letter-spacing:4px;font-weight:700;text-transform:uppercase}
   .spot-name{font-family:var(--serif);font-size:58px;font-weight:700;line-height:1.1;margin-top:8px}
-  .spot-price{font-size:108px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;text-align:right}
+  .spot-price{font-size:min(108px,10vw);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;text-align:right}
   .spot-chg{display:inline-block;font-size:27px;font-weight:700;margin-top:10px;padding:7px 16px;border-radius:10px}
   .spot-chg.up{background:rgba(74,222,128,.14);color:var(--up)}
   .spot-chg.down{background:rgba(248,113,113,.13);color:var(--down)}
@@ -174,7 +174,7 @@
 
     /* Stock hero: price + spark left, stats right */
     #sv-hero{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto 1fr;column-gap:32px}
-    #sv-hero .price{grid-column:1;grid-row:1;font-size:118px}
+    #sv-hero .price{grid-column:1;grid-row:1;font-size:min(118px,8.5vw);white-space:nowrap}
     #sv-hero .chgwrap{grid-column:1;grid-row:2}
     #sv-hero #spark{grid-column:1;grid-row:3;height:250px;margin-top:12px}
     #sv-hero .grid{grid-column:2;grid-row:1/4;margin-top:0;align-content:center}
@@ -201,7 +201,7 @@
     #scene-spotlight .spot-top{flex:1.1;border-bottom:none;border-right:1px solid var(--line);padding-bottom:0;padding-right:24px;min-width:0}
     .spot-news{padding-top:0;padding-left:24px}
     .spot-name{font-size:40px}
-    .spot-price{font-size:76px}
+    .spot-price{font-size:min(76px,5.4vw);white-space:nowrap}
     .spot-chg{font-size:20px}
     .spot-stats{font-size:18px}
     .tile-logo.spot-logo{height:64px;min-width:140px}
